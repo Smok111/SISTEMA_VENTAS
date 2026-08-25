@@ -1,0 +1,124 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Producto {
+  id          Int      @id @default(autoincrement())
+  nombre      String
+  precio      Float
+  stock       Float
+  codigoBarras String? @unique
+  ventas      Float    @default(0)
+  ingresos    Float    @default(0.0)
+  categoria   String   @default("General")
+  imagen      String?
+  esPesable   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  ordenItems  OrdenItem[]
+  kardex      Kardex[]
+}
+
+model Kardex {
+  id          Int      @id @default(autoincrement())
+  productoId  Int
+  producto    Producto @relation(fields: [productoId], references: [id])
+  tipo        String   // ENTRADA, SALIDA
+  motivo      String   // VENTA, COMPRA, MERMA, AJUSTE_MANUAL, ANULACION
+  cantidad    Float
+  stockPrevio Float
+  stockNuevo  Float
+  usuario     String?
+  createdAt   DateTime @default(now())
+}
+
+model Orden {
+  id          Int      @id @default(autoincrement())
+  total       Float
+  clienteId   Int?
+  estado      String   @default("COMPLETADA") // COMPLETADA, ANULADA
+  esCotizacion Boolean @default(false)
+  descuento   Float    @default(0)
+  estadoCredito String? // PENDIENTE, PAGADO (solo si es fiado)
+  cliente     Cliente? @relation(fields: [clienteId], references: [id])
+  items       OrdenItem[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Cliente {
+  id             Int       @id @default(autoincrement())
+  tipoDocumento  String    @default("DNI")
+  documento      String?   @unique @map("dni")
+  nombre         String
+  direccion      String?
+  telefono       String?
+  email          String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  ordenes        Orden[]
+}
+
+model Caja {
+  id              Int               @id @default(autoincrement())
+  estado          String            @default("CERRADA") // ABIERTA, CERRADA
+  fondoInicial    Float
+  montoFinal      Float?
+  observaciones   String?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  movimientos     MovimientoCaja[]
+}
+
+model MovimientoCaja {
+  id            Int      @id @default(autoincrement())
+  cajaId        Int
+  caja          Caja     @relation(fields: [cajaId], references: [id])
+  concepto      String
+  tipo          String   // INGRESO, EGRESO
+  monto         Float
+  metodoPago    String   // EFECTIVO, TARJETA
+  createdAt     DateTime @default(now())
+}
+
+model OrdenItem {
+  id          Int      @id @default(autoincrement())
+  ordenId     Int
+  orden       Orden    @relation(fields: [ordenId], references: [id])
+  productoId  Int
+  producto    Producto @relation(fields: [productoId], references: [id])
+  cantidad    Float
+  precio      Float
+  createdAt   DateTime @default(now())
+}
+
+model Tarea {
+  id          Int      @id @default(autoincrement())
+  titulo      String
+  descripcion String?
+  estado      String   @default("PENDIENTE") // PENDIENTE, COMPLETADA
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Usuario {
+  id        Int      @id @default(autoincrement())
+  nombre    String
+  email     String   @unique
+  password  String?
+  rol       String   @default("CAJERO") // ADMIN, CAJERO
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Configuracion {
+  id            Int      @id @default(1)
+  nombreEmpresa String   @default("Mi Negocio")
+  moneda        String   @default("S/")
+  tasaImpuesto  Float    @default(18.0)
+  updatedAt     DateTime @updatedAt
+}
