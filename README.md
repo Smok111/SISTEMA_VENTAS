@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sistema de Ventas
 
-## Getting Started
+Un sistema de ventas moderno, rápido y altamente visual, construido para la gestión eficiente de negocios. Cuenta con un diseño premium (UI/UX) inspirado en temas oscuros, con efectos de "glassmorphism", animaciones interactivas y un rendimiento excepcional.
 
-First, run the development server:
+## 🚀 Características Principales
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Punto de Venta (POS):** Interfaz fluida y rápida para el registro de ventas.
+- **Gestión de Caja:** Control de apertura, cierres y movimientos diarios.
+- **Inventario y Productos:** Administración detallada del stock.
+- **Gestión de Clientes:** Módulo para la administración de clientes y consultas de datos (como DNI/RUC).
+- **Reportes y Analíticas:** Gráficos estadísticos e informes exportables (PDF, Excel).
+- **Autenticación y Roles:** Sistema de inicio de sesión seguro y gestión de usuarios.
+- **Historial y Tareas:** Registro de transacciones y organizador de tareas.
+- **Configuración:** Opciones generales del sistema y la empresa.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tecnologías Utilizadas
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Este proyecto ha sido desarrollado utilizando las tecnologías y bibliotecas más modernas del ecosistema de JavaScript/TypeScript:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Core
+- **[Next.js](https://nextjs.org/)** (App Router) - Framework de React para producción.
+- **[React](https://react.dev/)** - Librería para la construcción de interfaces de usuario.
+- **[TypeScript](https://www.typescriptlang.org/)** - Tipado estático para código más robusto y escalable.
 
-## Learn More
+### Base de Datos y ORM
+- **[Prisma ORM](https://www.prisma.io/)** - ORM moderno para Node.js y TypeScript.
+- **[PostgreSQL](https://www.postgresql.org/)** - Sistema de base de datos relacional.
+- **@prisma/adapter-pg** - Adaptador nativo para mayor eficiencia.
 
-To learn more about Next.js, take a look at the following resources:
+### Interfaz de Usuario y Animaciones (UI/UX)
+- **CSS Vanilla (Módulos & Global)** - Estilizado personalizado, glassmorphism y diseño holográfico/sci-fi oscuro.
+- **[Framer Motion](https://www.framer.com/motion/)** - Animaciones y transiciones de páginas fluidas e interactivas.
+- **[Lucide React](https://lucide.dev/)** - Colección de iconos modernos y consistentes.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Autenticación y Seguridad
+- **[jose](https://github.com/panva/jose)** - Manejo eficiente y seguro de JSON Web Tokens (JWT).
+- **[bcryptjs](https://github.com/dcodeIO/bcrypt.js)** - Cifrado seguro de contraseñas.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Herramientas de Exportación y Reportes
+- **[Recharts](https://recharts.org/)** - Gráficos y analíticas visuales basadas en React.
+- **[jsPDF](https://github.com/parallax/jsPDF) & [html2canvas](https://html2canvas.hertzen.com/)** - Generación de tickets y reportes en PDF.
+- **[xlsx](https://sheetjs.com/)** - Exportación de datos a hojas de cálculo de Excel.
+- **[jsBarcode](https://lindell.me/JsBarcode/)** - Generación de códigos de barras.
 
-## Deploy on Vercel
+## 📦 Instalación y Uso
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. **Clonar el repositorio**
+   ```bash
+   git clone https://github.com/Smok111/SISTEMA_VENTAS.git
+   cd SISTEMA_VENTAS
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+2. **Instalar dependencias**
+   ```bash
+   npm install
+   ```
+
+3. **Configurar las variables de entorno**
+   Crea o modifica el archivo `.env` en la raíz del proyecto para conectar la base de datos de PostgreSQL y configurar la firma JWT.
+
+4. **Sincronizar base de datos**
+   ```bash
+   npx prisma db push
+   ```
+
+5. **Ejecutar en desarrollo**
+   ```bash
+   npm run dev
+   ```
+   Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
+
+---
+*Desarrollado en 2026 // v3.0*
